@@ -1,6 +1,6 @@
 {
-  "name": "atm-issue-resolver-app",
-  "version": "0.0.0",
+  "name": "atm-incident-logger-app",
+  "version": "2.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --proxy-config proxy.conf.json",

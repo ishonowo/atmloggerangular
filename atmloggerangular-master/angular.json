@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "atm-issue-logger-app": {
+    "atm-incident-logger-app": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:application": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/atm-issue-resolver-app",
+            "outputPath": "dist/atm-incident-logger-app",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
@@ -77,10 +77,10 @@
           },
           "configurations": {
             "production": {
-              "browserTarget": "atm-issue-logger-app:build:production"
+              "browserTarget": "atm-incident-logger-app:build:production"
             },
             "development": {
-              "browserTarget": "atm-issue-logger-app:build:development"
+              "browserTarget": "atm-incident-logger-app:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -88,7 +88,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "atm-issue-resolver-app:build"
+            "browserTarget": "atm-incident-logger-app:build"
           }
         },
         "test": {
