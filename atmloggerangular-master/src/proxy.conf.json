@@ -7,8 +7,8 @@
         "logLevel": "debug"
     },
 
-    "/email":{
-        "target":"https://localhost:9442/email",
+    "/api":{
+        "target":"https://localhost:9442/api",
         "secure":false,
         "changeOrigin": true,
         "logLevel": "debug"

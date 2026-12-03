@@ -15,7 +15,7 @@ export class AuthService {
   // AuthController is @RequestMapping("/atm/login/auth") with the endpoint
   // itself at @PostMapping("/login") - the previous apiUrl was missing the
   // "/login" segment, so every request 404'd before it ever reached LDAP.
-  private apiUrl: string = 'https://localhost:9442/atm/auth';
+  private apiUrl: string = '/atm/auth';
 
   private roles: string[] = JSON.parse(localStorage.getItem('auth_roles') ?? '[]');
 

@@ -6,6 +6,6 @@ export interface BranchWithName{
     branchName: string,     
     regionId: number,       
     id: number,
-    state: string,
-    area: string   
+    area: string,
+    state: string   
 }

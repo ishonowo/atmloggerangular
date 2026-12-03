@@ -12,7 +12,7 @@ import { Page, RoleAuditObj } from '../model/roleAuditObj';
 export class UserService {
   constructor(private http: HttpClient) {}
 
-  private baseUrl: string = 'https://localhost:9442/atm/user';
+  private baseUrl: string = '/atm/user';
   private roleUrl: string = '/role';
 
   getAllRoles(): Observable<Role[]> {

@@ -16,7 +16,7 @@ export interface LoggedCallFilters {
   providedIn: 'root',
 })
 export class LoggedCallService {
-  private baseUrl: string = 'https://localhost:9442/atm/logged-calls';
+  private baseUrl: string = '/atm/logged-calls';
 
   constructor(private http: HttpClient) {}
 

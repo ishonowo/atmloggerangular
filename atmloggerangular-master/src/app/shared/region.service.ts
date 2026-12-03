@@ -9,7 +9,7 @@ import { RegionObj } from '../model/regionObj';
     providedIn: 'root'
 })
 export class RegionService {
-    private baseUrl: string = 'https://localhost:9442/atm/database/api/regions';
+    private baseUrl: string = '/atm/database/api/regions';
     private val: string ='validate';
     
     constructor(private http: HttpClient) {}

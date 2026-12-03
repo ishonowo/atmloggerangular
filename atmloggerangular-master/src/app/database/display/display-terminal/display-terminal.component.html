@@ -3,6 +3,28 @@
 </div>
 <!-- terminal-list.component.html -->
 <div class="container mt-4">
+    <div class="filter-bar">
+    <!-- Terminal ID -->
+    <div class="filter-group">
+      <label class="filter-label" for="searchByTerminalId">Terminal ID</label>
+      <input
+        id="searchByTerminalId"
+        class="filter-input"
+        [formControl]="searchByTerminalId"
+        placeholder="Search terminal info"
+        type="text"
+      />
+      <button
+        type="button"
+        class="btn btn-outline-light btn-sm"
+        (click)="clear()"
+        [disabled]="!hasFilters"
+      >
+        Clear filters
+      </button>
+    </div>
+  </div>
+
   <h2>Terminal List</h2>
 
   <!-- Loading spinner -->

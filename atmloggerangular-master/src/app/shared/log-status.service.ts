@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class LogStatusService {
 
-  private baseUrl: string = 'https://localhost:9442/atm/database/api/status';
+  private baseUrl: string = '/atm/database/api/status';
 
   constructor(private http: HttpClient) {}
 

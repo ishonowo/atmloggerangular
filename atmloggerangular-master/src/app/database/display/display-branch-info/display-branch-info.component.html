@@ -5,6 +5,86 @@
       <h4>Return</h4></a
     >
   </div>
+  <div class="filter-bar">
+    <!-- Sol ID -->
+    <div class="filter-group">
+      <label class="filter-label" for="solId">Sol ID</label>
+      <input
+        id="solId"
+        class="filter-input"
+        [formControl]="solId"
+        placeholder="Search by Sol Id"
+        type="text"
+      />
+    </div>
+
+    <!-- Branch Name -->
+    <fieldset class="filter-group filter-range">
+      <legend class="filter-legend">Branch</legend>
+      <div class="range-fields">
+        <div class="field">
+          <label class="filter-label" for="branchName">Branch Name</label>
+          <input
+            id="branchName"
+            class="filter-input"
+            [formControl]="branchName"
+            placeholder="Search by branch name"
+            type="text"
+          />
+        </div>
+        
+        <div class="field">
+          <label class="filter-label" for="branchAddress">Branch Address</label>
+          <input
+            id="branchAddress"
+            class="filter-input"
+            [formControl]="branchAddress"
+            placeholder="Search by branch physical address"
+            type="text"
+          />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Date Completed range -->
+    <fieldset class="filter-group filter-range">
+      <legend class="filter-legend">Location</legend>
+      <div class="range-fields">
+        <div class="field">
+          <label class="filter-label" for="area">Area</label>
+          <input
+            id="area"
+            class="filter-input"
+            [formControl]="area"
+            placeholder="Search by area"
+            type="text"
+          />
+        </div>
+        
+        <div class="field">
+          <label class="filter-label" for="state">State</label>
+          <input
+            id="state"
+            class="filter-input"
+            [formControl]="state"
+            placeholder="Search by state"
+            type="text"
+          />
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="filter-actions">
+      <button
+        type="button"
+        class="btn btn-outline-light btn-sm"
+        (click)="clear()"
+        [disabled]="!hasFilters"
+      >
+        Clear filters
+      </button>
+    </div>
+  </div>
   <h2>Branch Information</h2>
 
   <!-- Loading spinner -->
@@ -24,7 +104,6 @@
     <table class="table table-striped table-bordered">
       <thead class="table-dark">
         <tr>
-          <th>ID</th>
           <th>SOL ID</th>
           <th>Region Name</th>
           <th>Branch Name</th>
@@ -36,7 +115,6 @@
       </thead>
       <tbody>
         <tr *ngFor="let branch of branches">
-          <td>{{ branch.id }}</td>
           <td>{{ branch.solId }}</td>
           <td>{{ branch.regionName }}</td>
           <td>{{ branch.branchName }}</td>

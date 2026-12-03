@@ -44,12 +44,12 @@ export class LoggedCallComponent implements OnInit, OnDestroy {
   protected resumeDateTimeValue = '';
   protected loggedCalls!: LoggedCallObj[];
 
-  protected searchByTerminalId = new FormControl('', { nonNullable: true });
+  protected searchByTerminalId = new FormControl('1070', { nonNullable: true });
   protected startDateLogged = new FormControl('', { nonNullable: true });
   protected endDateLogged = new FormControl('', { nonNullable: true });
   protected startDateCompleted = new FormControl('', { nonNullable: true });
   protected endDateCompleted = new FormControl('', { nonNullable: true });
-  
+
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -75,13 +75,20 @@ export class LoggedCallComponent implements OnInit, OnDestroy {
       this.startDateCompleted.valueChanges.pipe(
         startWith(this.startDateCompleted.value),
       ),
-      this.endDateCompleted.valueChanges.pipe(startWith(this.endDateCompleted.value)),
+      this.endDateCompleted.valueChanges.pipe(
+        startWith(this.endDateCompleted.value),
+      ),
     ])
       .pipe(
         debounceTime(400),
         map(
-          ([terminalId, startDateTimeLogged, endDateTimeLogged, startDateTimeCompleted, endDateTimeCompleted])
-          : LoggedCallFilters => ({
+          ([
+            terminalId,
+            startDateTimeLogged,
+            endDateTimeLogged,
+            startDateTimeCompleted,
+            endDateTimeCompleted,
+          ]): LoggedCallFilters => ({
             terminalId: (terminalId ?? '').trim(),
             startDateTimeLogged: (startDateTimeLogged ?? '').trim(),
             endDateTimeLogged: (endDateTimeLogged ?? '').trim(),
@@ -140,6 +147,8 @@ export class LoggedCallComponent implements OnInit, OnDestroy {
       terminalId: this.searchByTerminalId.value.trim(),
       startDateTimeLogged: this.startDateLogged.value.trim(),
       endDateTimeLogged: this.endDateLogged.value.trim(),
+      startDateTimeCompleted: this.startDateCompleted.value.trim(),
+      endDateTimeCompleted: this.endDateCompleted.value.trim(),
     };
   }
 

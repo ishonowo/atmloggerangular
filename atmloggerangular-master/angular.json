@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "atm-issue-resolver-app": {
+    "atm-issue-logger-app": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:application": {
@@ -75,14 +75,12 @@
             "sslCert": "ssl/angular-cert.pem",
             "proxyConfig":"proxy.conf.json"
           },
-          "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "atm-issue-resolver-app:build:production"
+              "browserTarget": "atm-issue-logger-app:build:production"
             },
             "development": {
-              "browserTarget": "atm-issue-resolver-app:build:development",
-              "proxyConfig": "src/proxy.conf.json"
+              "browserTarget": "atm-issue-logger-app:build:development"
             }
           },
           "defaultConfiguration": "development"

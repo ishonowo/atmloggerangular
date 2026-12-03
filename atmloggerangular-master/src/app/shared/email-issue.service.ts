@@ -11,7 +11,7 @@ import { EmailIssueMessage } from '../model/emailIssueMessage';
 })
 export class EmailIssueService {
   private BASE_URL = 'https://localhost:9442';
-  private SEND_EMAIL_URL = 'https://localhost:9442/atm/email/sendEmail';
+  private SEND_EMAIL_URL = '/atm/email/sendEmail';
   private emailIssues: EmailIssue[] = [];
   //private groupSupportEmail: string = 'ATMSupport@fidelitybank.ng';
 
