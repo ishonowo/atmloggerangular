@@ -39,6 +39,13 @@ export class TerminalService {
         });    
   }
 
+  getAllTerminalsWithNames(terminalId?: string): Observable<TerminalWithName[]> {
+    let params = new HttpParams();
+    const term = terminalId?.trim();
+    if (term) params = params.set('terminalId', term);
+    return this.http.get<TerminalWithName[]>(this.baseUrl, { params });
+  }
+
   insertTerminal(terminalObj: TerminalObj):
    Observable<any> {
     return this.http.post<any>(`${this.baseUrl}`, terminalObj);
